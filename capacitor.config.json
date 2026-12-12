@@ -1,0 +1,6 @@
+{
+  "appId": "com.ouail.correctioncalculator",
+  "appName": "Correction Calculator",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

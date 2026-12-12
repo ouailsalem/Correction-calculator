@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Offline correction points calculator">
+  <title>Correction Calculator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">QUICK GRADING TOOL</p><h1>Correction<br>Calculator</h1></div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+    </header>
+
+    <section class="score-card" aria-live="polite">
+      <div class="score-label">TOTAL SCORE</div>
+      <div class="score" id="total">0</div>
+      <div class="score-bottom"><span id="count">0 additions</span><span id="targetLabel">out of 20</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Add points</h2><span>Tap to add</span></div>
+      <div class="points-grid" id="pointsGrid">
+        <button class="point-btn" data-value="0.25"><span>+0.25</span><small>QUARTER</small></button>
+        <button class="point-btn" data-value="0.75"><span>+0.75</span><small>THREE QUARTERS</small></button>
+        <button class="point-btn" data-value="1"><span>+1</span><small>ONE POINT</small></button>
+        <button class="point-btn" data-value="1.5"><span>+1.5</span><small>ONE AND A HALF</small></button>
+        <button class="point-btn wide" data-value="1.25"><span>+1.25</span><small>ONE AND A QUARTER</small></button>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><h2>History</h2><span id="historyCount">No entries yet</span></div>
+      <div class="history-box" id="history"><div class="empty">Your added points will appear here.</div></div>
+    </section>
+
+    <footer class="actions">
+      <button class="action-btn undo" id="undoBtn" disabled>↶ <span>Undo</span></button>
+      <button class="action-btn reset" id="resetBtn" disabled>⌫ <span>Reset</span></button>
+    </footer>
+    <p class="footer-note">Works offline · Made for fast marking</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
