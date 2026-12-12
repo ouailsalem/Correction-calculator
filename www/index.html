@@ -12,40 +12,46 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div><p class="eyebrow">QUICK GRADING TOOL</p><h1>Correction<br>Calculator</h1></div>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      <h1>Correction Calculator</h1>
+      <div class="top-actions">
+        <button class="icon-btn" id="editBtn" aria-label="Edit buttons" title="Edit buttons">⚙</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      </div>
     </header>
 
     <section class="score-card" aria-live="polite">
-      <div class="score-label">TOTAL SCORE</div>
-      <div class="score" id="total">0</div>
-      <div class="score-bottom"><span id="count">0 additions</span><span id="targetLabel">out of 20</span></div>
+      <div class="score-row">
+        <div class="score" id="total">0</div>
+        <div class="score-side"><span id="targetLabel">out of 20</span><span id="count">0 additions</span></div>
+      </div>
       <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading"><h2>Add points</h2><span>Tap to add</span></div>
-      <div class="points-grid" id="pointsGrid">
-        <button class="point-btn" data-value="0.25"><span>+0.25</span><small>QUARTER</small></button>
-        <button class="point-btn" data-value="0.5"><span>+0.5</span><small>HALF POINT</small></button>
-        <button class="point-btn" data-value="0.75"><span>+0.75</span><small>THREE QUARTERS</small></button>
-        <button class="point-btn" data-value="1"><span>+1</span><small>ONE POINT</small></button>
-        <button class="point-btn" data-value="1.25"><span>+1.25</span><small>ONE AND A QUARTER</small></button>
-        <button class="point-btn" data-value="1.5"><span>+1.5</span><small>ONE AND A HALF</small></button>
+      <div class="actions">
+        <button class="action-btn" id="undoBtn" disabled>↶ Undo</button>
+        <button class="action-btn reset" id="resetBtn" disabled>⌫ Reset</button>
       </div>
     </section>
 
-    <section class="history-section">
-      <div class="section-heading"><h2>History</h2><span id="historyCount">No entries yet</span></div>
-      <div class="history-box" id="history"><div class="empty">Your added points will appear here.</div></div>
-    </section>
+    <div class="history" id="history"></div>
 
-    <footer class="actions">
-      <button class="action-btn undo" id="undoBtn" disabled>↶ <span>Undo</span></button>
-      <button class="action-btn reset" id="resetBtn" disabled>⌫ <span>Reset</span></button>
-    </footer>
-    <p class="footer-note">Works offline · Made for fast marking</p>
+    <section class="points-grid" id="pointsGrid"></section>
   </main>
+
+  <div class="modal" id="editModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <h2 id="editTitle">Edit buttons</h2>
+      <div class="edit-list" id="editList"></div>
+      <div class="sheet-row">
+        <button class="action-btn" id="addRowBtn">+ Add button</button>
+        <button class="action-btn" id="defaultsBtn">Defaults</button>
+      </div>
+      <p class="edit-error" id="editError"></p>
+      <div class="sheet-row">
+        <button class="action-btn" id="cancelBtn">Cancel</button>
+        <button class="action-btn primary" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
